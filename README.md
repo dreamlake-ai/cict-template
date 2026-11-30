@@ -6,12 +6,12 @@ examples, each a single workflow you can copy into your own repository:
 
 | Workflow | What it shows | Time on the GPU | Cost (RTX 5090) |
 | --- | --- | --- | --- |
-| [`gpu.yml`](.github/workflows/gpu.yml) | The GPU is there and does real work (PyTorch fp16 matmul); charts throughput, power and temperature under 10 s of load | ~3 min the first time (PyTorch downloads), ~1 min after | ~$0.06 |
-| [`mujoco.yml`](.github/workflows/mujoco.yml) | A control task with checks; replays the rendered video with the joint angles against their targets (MuJoCo, headless EGL) | under 1 min | ~$0.01 |
-| [`isaac-sim.yml`](.github/workflows/isaac-sim.yml) | Headless Isaac Sim: rigid-body physics and RTX rendering; replays the camera video with the cubes' height and speed | ~5 min; up to ~15 min on a node that has not installed Isaac Sim yet | $0.10–0.30 |
+| [`gpu.yml`](.github/workflows/gpu.yml) | The GPU is there and does real work (PyTorch fp16 matmul); charts throughput, power and temperature under 10 s of load | ~3 min the first time (PyTorch downloads), ~1 min after | ~$0.14 first, ~$0.05 after |
+| [`mujoco.yml`](.github/workflows/mujoco.yml) | A control task with checks; replays the rendered video with the joint angles against their targets (MuJoCo, headless EGL) | under 1 min | ~$0.03 |
+| [`isaac-sim.yml`](.github/workflows/isaac-sim.yml) | Headless Isaac Sim: rigid-body physics and RTX rendering; replays the camera video with the cubes' height and speed | ~5 min; up to ~15 min on a node that has not installed Isaac Sim yet | $0.23–0.69 |
 
-Each run is billed by the GPU time it uses (RTX 5090 $1.20/GPU-hour, RTX PRO
-6000 $2.40/GPU-hour; while billing is on Stripe's sandbox, paid with test
+Each run is billed by the GPU time it uses (RTX 5090 $2.75/GPU-hour, RTX PRO
+6000 $3.50/GPU-hour; while billing is on Stripe's sandbox, paid with test
 cards). The GPU examples only start when you run them, never on push.
 
 
