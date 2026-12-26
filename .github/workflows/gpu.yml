@@ -29,7 +29,7 @@ jobs:
             uv run --python 3.12 --with "torch>=2.7" python examples/gpu/check.py --out outputs
 
       # Keeps outputs/ on the run's DreamLake page, whether the job passed or not.
-      - uses: dreamlake-ai/cict-evidence@v1
+      - uses: dreamlake-ai/cicd-evidence@v1
         if: always()
         with:
           path: outputs

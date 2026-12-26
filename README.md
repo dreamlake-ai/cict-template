@@ -63,7 +63,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python my_tests.py --out outputs   # your code, writing where it always does
-      - uses: dreamlake-ai/cict-evidence@v1   # 2. keep the outputs, pass or fail
+      - uses: dreamlake-ai/cicd-evidence@v1   # 2. keep the outputs, pass or fail
         if: always()
         with:
           path: outputs
@@ -73,7 +73,7 @@ jobs:
    emits structured execution states, explicit verdicts and metrics. The examples exit 0 when every check passed,
    1 when a check failed and 2 when they could not run.
 
-What [`dreamlake-ai/cict-evidence`](https://github.com/dreamlake-ai/cict-evidence) saves appears on the run's DreamLake page and in the
+What [`dreamlake-ai/cicd-evidence`](https://github.com/dreamlake-ai/cicd-evidence) saves appears on the run's DreamLake page and in the
 namespace's evidence Source. Optional files DreamLake understands:
 
 - `metrics.json` — headline numbers it charts:
