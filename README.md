@@ -50,7 +50,7 @@ Then, in DreamLake:
 4. **Run**: Evaluations → **Run workflow**, pick this repository, a workflow and a
    branch, and run. Or use GitHub's **Actions → Run workflow**.
 
-`dl cict status <namespace>` shows which of these steps are done.
+`dl cicd status <namespace>` shows which of these steps are done.
 
 ## How a workflow uses DreamLake
 
@@ -63,7 +63,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python my_tests.py --out outputs   # your code, writing where it always does
-      - uses: dreamlake-ai/cict-evidence@v1   # 2. keep the outputs, pass or fail
+      - uses: dreamlake-ai/cicd-evidence@v1   # 2. keep the outputs, pass or fail
         if: always()
         with:
           path: outputs
@@ -73,7 +73,7 @@ jobs:
    emits structured execution states, explicit verdicts and metrics. The examples exit 0 when every check passed,
    1 when a check failed and 2 when they could not run.
 
-What [`dreamlake-ai/cict-evidence`](https://github.com/dreamlake-ai/cict-evidence) saves appears on the run's DreamLake page and in the
+What [`dreamlake-ai/cicd-evidence`](https://github.com/dreamlake-ai/cicd-evidence) saves appears on the run's DreamLake page and in the
 namespace's evidence Source. Optional files DreamLake understands:
 
 - `metrics.json` — headline numbers it charts:
@@ -92,6 +92,20 @@ DreamLake reads (`results.json`): at most 1024 files, each at most 2 GiB;
 bigger files are skipped with a warning. `include` / `exclude` take globs, one
 per line. On GitHub-hosted runners it only lists what it would save, so the
 same workflow still runs there.
+
+## Use DreamLake data in a job
+
+Saving outputs needs no login. To read a bundle or write to Dash from a job, trust
+the repository once. No key is stored in it:
+
+```bash
+dl cicd github trust <namespace> --repo <owner>/<name> \
+  --bundle <namespace>/<bundle> --dash <namespace>/<project>
+```
+
+Then give the job `permissions: {contents: read, id-token: write}`, install `dl`,
+and run `dl login --github <namespace>` before the steps that need it. See
+[Trust a GitHub repository](https://docs.dreamlake.ai/lakeshore/cicd#trust-a-github-repository).
 
 ## On the machine
 

@@ -26,7 +26,7 @@ jobs:
           path: outputs/evaluation
           include-hidden-files: true
           if-no-files-found: error
-      - uses: dreamlake-ai/cict-evidence@v1
+      - uses: dreamlake-ai/cicd-evidence@v1
         if: always()
         with:
           path: outputs/evaluation/aggregate
