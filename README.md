@@ -70,8 +70,7 @@ jobs:
    1 when a check failed and 2 when they could not run.
 
 After the job, the machine finds the results by itself: every folder with a
-`cicd.json` report, which `vuer-lab` and `dreamlake-eval` write, and JUnit XML
-files. They appear on the run's DreamLake page and in the namespace's evidence
+`cicd.json` report, which `vuer-lab` and `dreamlake-eval` write. They appear on the run's DreamLake page and in the namespace's evidence
 Source.
 
 ## Keep other files
