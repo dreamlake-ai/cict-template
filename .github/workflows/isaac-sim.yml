@@ -41,7 +41,7 @@ jobs:
             --name isaac-sim --job-id "$GITHUB_JOB:$MACHINE_TYPE" --output outputs/evaluation --metrics outputs/metrics.json -- \
             examples/isaac-sim/run.sh outputs
       # Keeps outputs/ on the run's DreamLake page, whether the job passed or not.
-      - uses: dreamlake-ai/cict-evidence@v1
+      - uses: dreamlake-ai/cicd-evidence@v1
         if: always()
         with:
           path: outputs
