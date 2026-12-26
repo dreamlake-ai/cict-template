@@ -1,4 +1,4 @@
-"""Headless Isaac Sim scene for DreamLake CI/CD.
+"""Headless Isaac Sim scene for DreamLake CI/CT.
 
 Drops a grid of rigid cubes onto a ground plane, steps physics (optionally with
 RTX camera rendering) for a wall-clock budget, checks the physics settled

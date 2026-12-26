@@ -35,9 +35,9 @@ No DreamLake GPU allocation or billing setup is needed for this local example.
 **private**. DreamLake runs jobs from private repositories only: a public
 repository runs anyone's pull request on your GPUs.
 
-**Existing repository**: copy one workflow from `.github/workflows/`, or make
-two changes to your own: the `runs-on` label, and the evidence step below.
-Nothing else in your code changes.
+**Existing repository**: copy one workflow from `.github/workflows/`, or change
+the `runs-on` label in your own. An evaluation needs nothing else. Other programs
+also [say which files to keep](#keep-other-files).
 
 Then, in DreamLake:
 
@@ -54,27 +54,35 @@ Then, in DreamLake:
 
 ## How a workflow uses DreamLake
 
-Three things, all visible in [`gpu.yml`](.github/workflows/gpu.yml):
+Two things:
 
 ```yaml
 jobs:
-  gpu:
-    runs-on: blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404        # 1. a DreamLake GPU label
+  evaluate:
+    runs-on: blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404   # 1. a DreamLake GPU label
     steps:
       - uses: actions/checkout@v4
-      - run: python my_tests.py --out outputs   # your code, writing where it always does
-      - uses: dreamlake-ai/cicd-evidence@v1   # 2. keep the outputs, pass or fail
-        if: always()
-        with:
-          path: outputs
+      - run: python my_evaluation.py   # your code, writing where it always does
 ```
 
-3. **Exit codes decide the GitHub job result**: the evaluation harness also
+2. **Exit codes decide the GitHub job result**: the evaluation harness also
    emits structured execution states, explicit verdicts and metrics. The examples exit 0 when every check passed,
    1 when a check failed and 2 when they could not run.
 
-What [`dreamlake-ai/cicd-evidence`](https://github.com/dreamlake-ai/cicd-evidence) saves appears on the run's DreamLake page and in the
-namespace's evidence Source. Optional files DreamLake understands:
+After the job, the machine finds the results by itself: every folder with a
+`cicd.json` report, which `vuer-lab` and `dreamlake-eval` write, and JUnit XML
+files. They appear on the run's DreamLake page and in the namespace's evidence
+Source.
+
+## Keep other files
+
+A program without such a report copies its files to `$DREAMLAKE_RUN_DIR` and then
+writes their paths to `$DREAMLAKE_RESULTS_PATH`, as a JSON list. Only that list is
+kept: at most 1024 files, each at most 2 GiB. The guide has a
+[step to copy](https://docs.dreamlake.ai/lakeshore/cicd#declare-evidence). The
+examples here also list their files, to keep videos and charts.
+
+Optional files DreamLake understands:
 
 - `metrics.json` — headline numbers it charts:
   `[{"step": 0, "values": {"pass_rate": 1.0, "fps": 812}}]` (at most 128
@@ -86,12 +94,6 @@ namespace's evidence Source. Optional files DreamLake understands:
   `.dreamrc` lays them out as a video, charts and a timeline. Copy one from
   `examples/` and change the file and column names; the DreamLake docs list
   every view.
-
-The step copies the files into `$DREAMLAKE_RUN_DIR` and writes the manifest
-DreamLake reads (`results.json`): at most 1024 files, each at most 2 GiB;
-bigger files are skipped with a warning. `include` / `exclude` take globs, one
-per line. On GitHub-hosted runners it only lists what it would save, so the
-same workflow still runs there.
 
 ## Use DreamLake data in a job
 
@@ -116,7 +118,7 @@ and run `dl login --github <namespace>` before the steps that need it. See
 | You are | an ordinary user: no root, no `apt install` (install with pip/uv/conda into your own directories) |
 | `$DREAMLAKE_CACHE_DIR` | kept between runs on the cluster, separate for your namespace: package caches and downloads |
 | `$RUNNER_TEMP` | the node's own disk for this run; large installs go here, removed after the job |
-| `$DREAMLAKE_RUN_DIR` | this run's evidence folder (what the evidence step writes to) |
+| `$DREAMLAKE_RUN_DIR` | this run's evidence folder (where declared files go) |
 | `$DREAMLAKE_NODE_CACHE_DIR` | kept between runs on the same node, on its own disk, separate for your namespace: big installs and models (DreamLake frees it when the node runs short of disk) |
 
 Tips the examples follow:
