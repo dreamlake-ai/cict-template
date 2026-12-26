@@ -8,21 +8,21 @@ on:
       machine:
         description: DreamLake GPU machine type
         type: choice
-        options: [blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404, blacksmith-4vcpu-gpu-rtxpro6000-ubuntu-2404]
-        default: blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404
+        options: [dreamlake-gpu-rtx5090, dreamlake-gpu-rtxpro6000]
+        default: dreamlake-gpu-rtx5090
   # Run it on every pull request as well (each run is billed):
   # pull_request:
 jobs:
   gpu:
     # A DreamLake GPU label; see the machine catalog in CI / CT → Setup.
-    runs-on: ${{ inputs.machine || 'blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404' }}
+    runs-on: ${{ inputs.machine || 'dreamlake-gpu-rtx5090' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
       - name: Check the GPU
         env:
-          MACHINE_TYPE: ${{ inputs.machine || 'blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404' }}
+          MACHINE_TYPE: ${{ inputs.machine || 'dreamlake-gpu-rtx5090' }}
         run: |
           uv run --python 3.12 --with "dreamlake-eval==0.1.0" python examples/evaluation/run_workload.py \
             --name gpu --job-id "$GITHUB_JOB:$MACHINE_TYPE" --output outputs/evaluation --metrics outputs/metrics.json -- \

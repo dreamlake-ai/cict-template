@@ -59,7 +59,7 @@ Two things:
 ```yaml
 jobs:
   evaluate:
-    runs-on: blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404   # 1. a DreamLake GPU label
+    runs-on: dreamlake-gpu-rtx5090   # 1. a DreamLake GPU label
     steps:
       - uses: actions/checkout@v4
       - run: python my_evaluation.py   # your code, writing where it always does
@@ -112,7 +112,7 @@ and run `dl login --github <namespace>` before the steps that need it. See
 
 | | |
 | --- | --- |
-| Per job | 1 GPU, 8 CPU cores, 32 GB memory; 2 h (`blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404`, `blacksmith-4vcpu-gpu-rtxpro6000-ubuntu-2404`) or 8 h (`blacksmith-4vcpu-gpu-rtx5090-8h-ubuntu-2404`) |
+| Per job | 1 GPU, 8 CPU cores, 32 GB memory; 2 h (`dreamlake-gpu-rtx5090`, `dreamlake-gpu-rtxpro6000`) or 8 h (`dreamlake-gpu-rtx5090-8h`) |
 | OS | x86_64 Linux (Ubuntu), NVIDIA driver installed, outbound internet |
 | You are | an ordinary user: no root, no `apt install` (install with pip/uv/conda into your own directories) |
 | `$DREAMLAKE_CACHE_DIR` | kept between runs on the cluster, separate for your namespace: package caches and downloads |
